@@ -1,13 +1,10 @@
 
-from PIL import Image
+import qrcode
 
-im = Image.open("output.jpg")
+data = "https://github.com/YOUR_USERNAME/worksheet-13b"
 
-print("Original size:", im.size)
+img = qrcode.make(data)
 
-im.thumbnail((400, 400))
+img.save("qr_basic.png")
 
-im.save("pillow_resized.png")
-
-print("Resized image saved successfully!")
-print("New size:", im.size)
+print("GitHub QR code generated successfully!")
